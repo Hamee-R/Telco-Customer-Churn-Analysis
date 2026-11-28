@@ -51,9 +51,16 @@ The results of the analysis will be used to identify key churn patterns, highlig
 
 ## Checking for empty rows and blanks:
 
-<img width="1351" height="805" alt="image" src="https://github.com/user-attachments/assets/1b03b11e-e6b5-47d2-99d6-1d4d5ddf4b89" />
+11 Blank rows were detected. All 11 affected customers had zero tenure, resulting in missing accumulated charges.
+
+<img width="1359" height="829" alt="image" src="https://github.com/user-attachments/assets/2ab1a442-b35c-4a82-922b-e0807fafefee" />
+
 
 ## Checking for duplicates
+
+This check was performed to identify any recurring values in the customerID column. Since each customer should have a unique identifier, duplicate customer IDs were checked to ensure that every record represents a distinct customer.
+Any duplicates identified would need to be investigated and removed to maintain data accuracy and consistency.
+
 <img width="1353" height="819" alt="image" src="https://github.com/user-attachments/assets/86b37cd4-3e70-48fb-955d-193054efc2e5" />
 
 
@@ -65,17 +72,55 @@ The cleaned dataset contains 22 columns: the original 21 attributes and the addi
 
 The cleaned table uses appropriate data types for each column. Text attributes were assigned VARCHAR data types, tenure was stored as INT, and MonthlyCharges and TotalCharges were converted to DECIMAL(10,2).
 
-The cleaning process also included trimming unnecessary spaces, converting SeniorCitizen values from 0/1 to No/Yes, replacing the 11 blank TotalCharges entries with 0.00, creating tenure categories and standardising contract values.
+The cleaning process also included trimming unnecessary spaces, converting SeniorCitizen values from 0/1 to No/Yes, replacing the 11 blank TotalCharges entries with 0.00 because all 11 affected customers had zero tenure, creating tenure categories and standardising contract values.
 
 <img width="1347" height="856" alt="image" src="https://github.com/user-attachments/assets/23309c9f-f173-494d-b15e-ffc8bced61d7" />
 
 ### Validation of the Cleaned Dataset
 
-After the cleaning process, SQL queries were used to validate the resulting table and confirm the number of records and columns.
+After the cleaning process, SQL queries were used to validate the resulting table, confirm the number of records,columns and new data types.
 
 <img width="1348" height="682" alt="image" src="https://github.com/user-attachments/assets/8dddc543-b888-4342-a56e-9ae3551b1d47" />
 
 <img width="1349" height="832" alt="image" src="https://github.com/user-attachments/assets/bbeac4fd-42d7-4279-86ec-f8a0757968cf" />
+
+<img width="1343" height="827" alt="image" src="https://github.com/user-attachments/assets/7798fbab-9043-4d1b-a3ba-f3568d85a54b" />
+
+
+## SQL-Based Customer Churn Analysis
+The analysis examined the distribution of churned customers across three major categories: Demographics, Customer Account and Services. Customer counts and percentage distributions were calculated for each column to identify the categories most represented among the 1,869 customers who churned.
+
+###  Overall churn count and churn rate (%)
+The overall churn analysis was conducted to determine the number of customers who discontinued the company's services compared to those who remained. The analysis also calculated the percentage distribution of both customer groups within the total customer population.
+The dataset contains 7,043 customers, out of which 1,869 customers churned, while 5,174 customers were retained.
+
+<img width="1343" height="826" alt="image" src="https://github.com/user-attachments/assets/e33b944f-738a-412c-9316-24663e4ca054" />
+
+### Demographics
+The analysis covered **Gender, SeniorCitizen, Partner and Dependents** to examine the demographic distribution of customers who discontinued the company's services.
+
+<img width="1335" height="828" alt="image" src="https://github.com/user-attachments/assets/a8fd046f-1939-4fe2-903e-9eec81acaf80" />
+
+### Customer Account
+The analysis covered **TenureGroup, Contract, PaperlessBilling and PaymentMethod** to examine the account characteristics and payment preferences of churned customers.
+
+<img width="1339" height="816" alt="image" src="https://github.com/user-attachments/assets/cb6bbc63-f3ea-4fa2-8693-93aa10c18606" />
+
+<img width="1341" height="815" alt="image" src="https://github.com/user-attachments/assets/d9ae17be-158b-4f45-be3a-c99107c63d5f" />
+
+
+### Services
+The analysis covered **PhoneService, MultipleLines, InternetService, OnlineSecurity, OnlineBackup, DeviceProtection, TechSupport, StreamingTV and StreamingMovies** to examine the service subscriptions of customers who churned.
+
+
+<img width="1336" height="814" alt="image" src="https://github.com/user-attachments/assets/64b4f177-d519-489e-8e68-caed43cb5af8" />
+
+
+For each column, the number of churned customers and their percentage contribution to the total churn population were calculated to identify the categories most represented among customers who left.
+
+## Customer Churn Visualization and Dashboard Development
+
+
 
 
 
