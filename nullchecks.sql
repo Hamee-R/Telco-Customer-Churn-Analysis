@@ -1,13 +1,25 @@
 #checks for null columns
-    
-    SELECT
+ SELECT
     COUNT(*) AS total_records,
     SUM(customerID IS NULL OR TRIM(customerID) = '') AS missing_customerID,
     SUM(gender IS NULL OR TRIM(gender) = '') AS missing_gender,
-    SUM(Partner IS NULL OR TRIM(Partner) = '') AS missing_partner,
-    SUM(Dependents IS NULL OR TRIM(Dependents) = '') AS missing_dependents,
+    SUM(SeniorCitizen IS NULL) AS missing_SeniorCitizen,
+    SUM(Partner IS NULL OR TRIM(Partner) = '') AS missing_Partner,
+    SUM(Dependents IS NULL OR TRIM(Dependents) = '') AS missing_Dependents,
     SUM(tenure IS NULL) AS missing_tenure,
-    SUM(MonthlyCharges IS NULL OR TRIM(MonthlyCharges) = '') AS missing_monthlycharges,
-    SUM(TotalCharges IS NULL OR TRIM(TotalCharges) = '') AS missing_totalcharges,
-    SUM(Churn IS NULL OR TRIM(Churn) = '') AS missing_churn
+    SUM(PhoneService IS NULL OR TRIM(PhoneService) = '') AS missing_PhoneService,
+    SUM(MultipleLines IS NULL OR TRIM(MultipleLines) = '') AS missing_MultipleLines,
+    SUM(InternetService IS NULL OR TRIM(InternetService) = '') AS missing_InternetService,
+    SUM(OnlineSecurity IS NULL OR TRIM(OnlineSecurity) = '') AS missing_OnlineSecurity,
+    SUM(OnlineBackup IS NULL OR TRIM(OnlineBackup) = '') AS missing_OnlineBackup,
+    SUM(DeviceProtection IS NULL OR TRIM(DeviceProtection) = '') AS missing_DeviceProtection,
+    SUM(TechSupport IS NULL OR TRIM(TechSupport) = '') AS missing_TechSupport,
+    SUM(StreamingTV IS NULL OR TRIM(StreamingTV) = '') AS missing_StreamingTV,
+    SUM(StreamingMovies IS NULL OR TRIM(StreamingMovies) = '') AS missing_StreamingMovies,
+    SUM(Contract IS NULL OR TRIM(Contract) = '') AS missing_Contract,
+    SUM(PaperlessBilling IS NULL OR TRIM(PaperlessBilling) = '') AS missing_PaperlessBilling,
+    SUM(PaymentMethod IS NULL OR TRIM(PaymentMethod) = '') AS missing_PaymentMethod,
+    SUM(MonthlyCharges IS NULL OR TRIM(MonthlyCharges) = '') AS missing_MonthlyCharges,
+    SUM(TotalCharges IS NULL OR TRIM(TotalCharges) = '') AS missing_TotalCharges,
+    SUM(Churn IS NULL OR TRIM(Churn) = '') AS missing_Churn
 FROM project.telco_customer_churn;
