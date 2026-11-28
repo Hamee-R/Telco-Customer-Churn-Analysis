@@ -54,7 +54,8 @@ The results of the analysis will be used to identify key churn patterns, highlig
 <img width="1351" height="805" alt="image" src="https://github.com/user-attachments/assets/1b03b11e-e6b5-47d2-99d6-1d4d5ddf4b89" />
 
 ## Checking for duplicates
-<img width="1363" height="801" alt="image" src="https://github.com/user-attachments/assets/122f6b96-d898-4fd8-8c2e-5a4bbd559641" />
+<img width="1353" height="819" alt="image" src="https://github.com/user-attachments/assets/86b37cd4-3e70-48fb-955d-193054efc2e5" />
+
 
 ### Creation of the Cleaned Dataset
 
@@ -74,7 +75,8 @@ After the cleaning process, SQL queries were used to validate the resulting tabl
 
 <img width="1348" height="682" alt="image" src="https://github.com/user-attachments/assets/8dddc543-b888-4342-a56e-9ae3551b1d47" />
 
-
 <img width="1349" height="832" alt="image" src="https://github.com/user-attachments/assets/bbeac4fd-42d7-4279-86ec-f8a0757968cf" />
+
+
 
 
