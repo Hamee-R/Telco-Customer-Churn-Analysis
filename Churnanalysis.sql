@@ -102,6 +102,26 @@ select OnlineSecurity, count(*) as churn_count from project.telco_customer_churn
 select OnlineSecurity, count(*) as churn_count, round(count(*) * 100/(select count(*) from project.telco_customer_churn_cleaned where churn = 'Yes'),2)
 as churned_percentage from project.telco_customer_churn_cleaned where churn = 'yes' group by 1 order by 2 desc;
 
+
+#Churn by MultipleLines
+select MultipleLines, count(*) as churn_count from project.telco_customer_churn_cleaned where churn = 'Yes' group by 1 order by 2 desc;
+#Percentage Churn by MultipleLines 
+select MultipleLines, count(*) as churn_count, round(count(*) * 100/(select count(*) from project.telco_customer_churn_cleaned where churn = 'Yes'),2)
+as churned_percentage from project.telco_customer_churn_cleaned where churn = 'yes' group by 1 order by 2 desc;
+
+
+#Churn by OnlineBackup
+select OnlineBackup, count(*) as churn_count from project.telco_customer_churn_cleaned where churn = 'Yes' group by 1 order by 2 desc;
+#Percentage Churn by OnlineBackup 
+select OnlineBackup, count(*) as churn_count, round(count(*) * 100/(select count(*) from project.telco_customer_churn_cleaned where churn = 'Yes'),2)
+as churned_percentage from project.telco_customer_churn_cleaned where churn = 'yes' group by 1 order by 2 desc;
+
+#Churn by DeviceProtection
+select DeviceProtection, count(*) as churn_count from project.telco_customer_churn_cleaned where churn = 'Yes' group by 1 order by 2 desc;
+#Percentage Churn by DeviceProtection 
+select DeviceProtection, count(*) as churn_count, round(count(*) * 100/(select count(*) from project.telco_customer_churn_cleaned where churn = 'Yes'),2)
+as churned_percentage from project.telco_customer_churn_cleaned where churn = 'yes' group by 1 order by 2 desc;
+
 #Average monthly charges
 select AVG(MonthlyCharges) as Averagecharge from project.telco_customer_churn_cleaned where churn = 'Yes';
 
