@@ -103,6 +103,11 @@ AND TABLE_NAME = 'telco_customer_churn_cleaned';
 #validating row count
 select count(*) from project.telco_customer_churn_cleaned;
 
+#adding primary key
+ALTER TABLE project.telco_customer_churn_cleaned
+ADD PRIMARY KEY (customerID);
+
+
 #confirming row count for renamed values 
 SELECT
     SeniorCitizen,
