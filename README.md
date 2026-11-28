@@ -136,7 +136,8 @@ Excel was used to present the findings through charts and the project dashboard,
 
 From the SQL analysis, out of 7,043 customers, **1,869 (26.54%) churned**, while **5,174 (73.46%) were retained**. The results were presented visually in Excel to make the customer churn distribution easier to understand.
 
-<img width="1910" height="1016" alt="image" src="https://github.com/user-attachments/assets/bc1d27e8-a419-4ece-8a61-3c8ff55a2cdf" />
+<img width="1919" height="737" alt="image" src="https://github.com/user-attachments/assets/ea57e01d-804b-40ee-9e37-9d79b25b24ea" />
+
 
 
 
