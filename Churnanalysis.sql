@@ -139,3 +139,133 @@ SELECT
         END), 2
     ) AS avg_monthly_charges_retained
 FROM project.telco_customer_churn_cleaned;
+
+
+#COMBINED CUSTOMER CHURN CATEGORY ANALYSIS
+
+-- COMBINED CUSTOMER CHURN CATEGORY ANALYSIS
+-- Percentage denominator: all 1,869 churned customers
+
+WITH churn_category_data AS (
+
+    -- DEMOGRAPHICS
+    SELECT 'Demographics' AS Analysis_Area,
+           'Gender' AS Variable,
+           gender AS Category
+    FROM project.telco_customer_churn_cleaned
+    WHERE Churn = 'Yes'
+
+    UNION ALL
+
+    SELECT 'Demographics', 'SeniorCitizen', SeniorCitizen
+    FROM project.telco_customer_churn_cleaned
+    WHERE Churn = 'Yes'
+
+    UNION ALL
+
+    SELECT 'Demographics', 'Partner', Partner
+    FROM project.telco_customer_churn_cleaned
+    WHERE Churn = 'Yes'
+
+    UNION ALL
+
+    SELECT 'Demographics', 'Dependents', Dependents
+    FROM project.telco_customer_churn_cleaned
+    WHERE Churn = 'Yes'
+
+    UNION ALL
+
+    -- CUSTOMER ACCOUNT
+    SELECT 'Customer Account', 'TenureGroup', TenureGroup
+    FROM project.telco_customer_churn_cleaned
+    WHERE Churn = 'Yes'
+
+    UNION ALL
+
+    SELECT 'Customer Account', 'Contract', Contract
+    FROM project.telco_customer_churn_cleaned
+    WHERE Churn = 'Yes'
+
+    UNION ALL
+
+    SELECT 'Customer Account', 'PaperlessBilling', PaperlessBilling
+    FROM project.telco_customer_churn_cleaned
+    WHERE Churn = 'Yes'
+
+    UNION ALL
+
+    SELECT 'Customer Account', 'PaymentMethod', PaymentMethod
+    FROM project.telco_customer_churn_cleaned
+    WHERE Churn = 'Yes'
+
+    UNION ALL
+
+    -- SERVICES
+    SELECT 'Services', 'PhoneService', PhoneService
+    FROM project.telco_customer_churn_cleaned
+    WHERE Churn = 'Yes'
+
+    UNION ALL
+
+    SELECT 'Services', 'MultipleLines', MultipleLines
+    FROM project.telco_customer_churn_cleaned
+    WHERE Churn = 'Yes'
+
+    UNION ALL
+
+    SELECT 'Services', 'InternetService', InternetService
+    FROM project.telco_customer_churn_cleaned
+    WHERE Churn = 'Yes'
+
+    UNION ALL
+
+    SELECT 'Services', 'OnlineSecurity', OnlineSecurity
+    FROM project.telco_customer_churn_cleaned
+    WHERE Churn = 'Yes'
+
+    UNION ALL
+
+    SELECT 'Services', 'OnlineBackup', OnlineBackup
+    FROM project.telco_customer_churn_cleaned
+    WHERE Churn = 'Yes'
+
+    UNION ALL
+
+    SELECT 'Services', 'DeviceProtection', DeviceProtection
+    FROM project.telco_customer_churn_cleaned
+    WHERE Churn = 'Yes'
+
+    UNION ALL
+
+    SELECT 'Services', 'TechSupport', TechSupport
+    FROM project.telco_customer_churn_cleaned
+    WHERE Churn = 'Yes'
+
+    UNION ALL
+
+    SELECT 'Services', 'StreamingTV', StreamingTV
+    FROM project.telco_customer_churn_cleaned
+    WHERE Churn = 'Yes'
+
+    UNION ALL
+
+    SELECT 'Services', 'StreamingMovies', StreamingMovies
+    FROM project.telco_customer_churn_cleaned
+    WHERE Churn = 'Yes'
+)
+SELECT
+    Analysis_Area,
+    Variable,
+    Category,
+    COUNT(*) AS Churned_Customers,
+    ROUND(
+        COUNT(*) * 100.0 /
+        (SELECT COUNT(*)
+         FROM project.telco_customer_churn_cleaned
+         WHERE Churn = 'Yes'),
+        2
+    ) AS Percentage_of_Churned_Customers
+FROM churn_category_data
+GROUP BY Analysis_Area, Variable, Category
+ORDER BY Analysis_Area, Variable, Churned_Customers DESC;
+
