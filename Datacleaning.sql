@@ -24,7 +24,7 @@ CREATE TABLE project.telco_customer_churn_cleaned (
     TenureGroup VARCHAR(15)
 );
 
-#populating table, substituting values
+#populating table, substituting values, trimming whitespaces, treating missing accumulated charges as zero because all 11 affected customers had zero tenure.
 INSERT INTO project.telco_customer_churn_cleaned (
     customerID,
     gender,
