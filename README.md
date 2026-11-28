@@ -120,8 +120,17 @@ For each column, the number of churned customers and their percentage contributi
 
 ## Customer Churn Visualization and Dashboard Development
 
+## Data Representation
 
+After completing the data cleaning and analysis in MySQL, the cleaned dataset and SQL analysis results were exported to Microsoft Excel for visualisation.
 
+Excel was used to present the findings through charts and the project dashboard, covering Demographics, Customer Account and Services.
+
+**Interpretation:** In this analysis, **No** represents customers who stayed with the company (Retained), while **Yes** represents customers who left the company (Churned).
+
+From the SQL analysis, out of 7,043 customers, **1,869 (26.54%) churned**, while **5,174 (73.46%) were retained**. The results were presented visually in Excel to make the customer churn distribution easier to understand.
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/fcf2b202-2c5f-43f4-b577-5dc6cd96941c" />
 
 
 
