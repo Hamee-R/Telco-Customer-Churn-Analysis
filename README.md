@@ -34,6 +34,12 @@ MySQL: Used for data importation, data quality assessment, data cleaning, data t
 
 Microsoft Excel: Used exclusively for data visualisation, including PivotTables, PivotCharts and the development of a one-page customer churn dashboard.
 
+## Data Cleaning
+
+The data cleaning process was performed in MySQL to improve data quality, ensure consistency and prepare the dataset for analysis.
+
+The original imported table, project.telco_customer_churn, was retained as the source table. A separate table, project.telco_customer_churn_cleaned, was created to hold the cleaned and transformed data.
+
 ## Exploratory Data Analysis (EDA)
 
 Exploratory Data Analysis (EDA) techniques are applied to examine the dataset, understand the distribution of customer characteristics and identify patterns and relationships between the variables and customer churn.
@@ -130,7 +136,7 @@ Excel was used to present the findings through charts and the project dashboard,
 
 From the SQL analysis, out of 7,043 customers, **1,869 (26.54%) churned**, while **5,174 (73.46%) were retained**. The results were presented visually in Excel to make the customer churn distribution easier to understand.
 
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/fcf2b202-2c5f-43f4-b577-5dc6cd96941c" />
+<img width="1910" height="1016" alt="image" src="https://github.com/user-attachments/assets/bc1d27e8-a419-4ece-8a61-3c8ff55a2cdf" />
 
 
 
