@@ -53,8 +53,6 @@ The TRIM() function was applied to text values to remove unnecessary leading and
 
 <img width="1359" height="829" alt="image" src="https://github.com/user-attachments/assets/2ab1a442-b35c-4a82-922b-e0807fafefee" />
 
-Appropriate data types were assigned in the cleaned table
-
 ## **Data Type Conversion** 
 
 Appropriate data types were assigned in the cleaned table:
