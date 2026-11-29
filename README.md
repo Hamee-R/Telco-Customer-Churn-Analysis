@@ -53,6 +53,9 @@ The TRIM() function was applied to text values to remove unnecessary leading and
 
 <img width="1359" height="829" alt="image" src="https://github.com/user-attachments/assets/2ab1a442-b35c-4a82-922b-e0807fafefee" />
 
+<img width="1358" height="459" alt="image" src="https://github.com/user-attachments/assets/1a222ed6-a87c-43f5-becb-bf0d514d82de" />
+
+
 ## **Data Type Conversion** 
 
 Appropriate data types were assigned in the cleaned table:
@@ -92,96 +95,109 @@ The cleaned table was checked to confirm the total records, unique customer IDs,
 <img width="1343" height="827" alt="image" src="https://github.com/user-attachments/assets/7798fbab-9043-4d1b-a3ba-f3568d85a54b" />
 
 
-## SQL-Based Customer Churn Analysis
-The analysis examined the distribution of churned customers across three major categories: Demographics, Customer Account and Services. Customer counts and percentage distributions were calculated for each column to identify the categories most represented among the 1,869 customers who churned.
+## SQL-Based Exploratory Data Analysis (EDA)
+
+The analysis was performed in MySQL using SELECT, WHERE, GROUP BY, ORDER BY, COUNT(), AVG(), SUM() and conditional statements.
+
+The analysis covered the following areas:
 
 ###  Overall churn count and churn rate (%)
 The overall churn analysis was conducted to determine the number of customers who discontinued the company's services compared to those who remained. The analysis also calculated the percentage distribution of both customer groups within the total customer population.
-The dataset contains 7,043 customers, out of which 1,869 customers churned, while 5,174 customers were retained.
+The dataset contains 7,043 customers, out of which 1,869(26.54%) customers churned, while 5,174(73.46%) customers were retained.
 
 <img width="1343" height="826" alt="image" src="https://github.com/user-attachments/assets/e33b944f-738a-412c-9316-24663e4ca054" />
 
 ### Demographics
-The analysis covered **Gender, SeniorCitizen, Partner and Dependents** to examine the demographic distribution of customers who discontinued the company's services.
+The analysis covered Gender, SeniorCitizen, Partner and Dependents.
+
+Category Findings among churned customers
+
+Gender
+
+Female: 939 (50.24%); Male: 930 (49.76%)
+
+Partner
+
+No: 1,200 (64.21%); Yes: 669 (35.79%)
+
+Dependents
+
+No: 1,543 (82.56%); Yes: 326 (17.44%)
+
+SeniorCitizen
+
+No: 1,393 (74.53%); Yes: 476 (25.47%)
+**Key Finding:** Churn was almost evenly distributed between male and female customers. However, non-senior citizens accounted for a larger share of churned customers (74.53%). Similarly, customers without partners (64.21%) and dependents (82.56%) represented larger proportions of the customers who left.
 
 <img width="1335" height="828" alt="image" src="https://github.com/user-attachments/assets/a8fd046f-1939-4fe2-903e-9eec81acaf80" />
 
-### Customer Account
-The analysis covered **TenureGroup, Contract, PaperlessBilling and PaymentMethod** to examine the account characteristics and payment preferences of churned customers.
+<img width="1260" height="287" alt="image" src="https://github.com/user-attachments/assets/c712c85a-4287-440d-9447-1552ba444451" />
 
-<img width="1339" height="816" alt="image" src="https://github.com/user-attachments/assets/cb6bbc63-f3ea-4fa2-8693-93aa10c18606" />
-
-<img width="1341" height="815" alt="image" src="https://github.com/user-attachments/assets/d9ae17be-158b-4f45-be3a-c99107c63d5f" />
-
-
-### Services
-The analysis covered **PhoneService, MultipleLines, InternetService, OnlineSecurity, OnlineBackup, DeviceProtection, TechSupport, StreamingTV and StreamingMovies** to examine the service subscriptions of customers who churned.
-
-
-<img width="1336" height="814" alt="image" src="https://github.com/user-attachments/assets/64b4f177-d519-489e-8e68-caed43cb5af8" />
-
-
-For each column, the number of churned customers and their percentage contribution to the total churn population were calculated to identify the categories most represented among customers who left.
-
-## Data Representation
-
-After completing the data cleaning and analysis in MySQL, the cleaned dataset and SQL analysis results were exported to Microsoft Excel for visualisation.
-
-Excel was used to present the findings through charts and the project dashboard, covering Demographics, Customer Account and Services.
-
-**Interpretation:** In this analysis, **No** represents customers who stayed with the company (Retained), while **Yes** represents customers who left the company (Churned).
-
-From the SQL analysis, out of 7,043 customers, **1,869 (26.54%) churned**, while **5,174 (73.46%) were retained**. The results were presented visually in Excel to make the customer churn distribution easier to understand.
-
-<img width="1919" height="737" alt="image" src="https://github.com/user-attachments/assets/ea57e01d-804b-40ee-9e37-9d79b25b24ea" />
-
-
-## Demographics
-
-Gender: Churn was almost evenly distributed between females, with 939 (50.24%), and males, with 930 (49.76%).
-
-Partner: Customers without partners accounted for 1,200 (64.21%) of churned customers, compared to 669 (35.79%) who had partners.
-
-Dependents: Most churned customers, 1,543 (82.56%), had no dependents, while 326 (17.44%) had dependents.
-
-Senior Citizens: Non-senior citizens accounted for 1,393 (74.53%) of churned customers, while senior citizens accounted for 476 (25.47%).
+<img width="556" height="565" alt="image" src="https://github.com/user-attachments/assets/dafcf6c0-65e0-44ce-8ea9-b76a2d4dd5f1" />
 
 <img width="1167" height="705" alt="image" src="https://github.com/user-attachments/assets/ce6944f8-b588-402c-a57b-e844a2c75d51" />
 
 <img width="1140" height="705" alt="image" src="https://github.com/user-attachments/assets/240b8ed1-4609-41a2-aed2-81d57932d089" />
 
 
-## Customer Account
+### Customer Account
+The analysis covered TenureGroup, Contract, PaperlessBilling and PaymentMethod.
 
-Contract: Monthly contract customers made up the largest share of churn, with 1,655 (88.55%), compared to Annually (166; 8.88%) and Biennially (48; 2.57%).
+Category findings among churned customers
 
-Tenure Group: Customers in the Short tenure group accounted for 1,037 (55.48%) of churn, followed by Long tenure customers (538; 28.79%) and Intermediate tenure customers (294; 15.73%).
+Contract
 
-Paperless Billing: A larger proportion of churned customers used paperless billing, accounting for 1,400 (74.91%), while 469 (25.09%) did not.
+Monthly: 1,655 (88.55%); Annually: 166 (8.88%); Biennially: 48 (2.57%)
 
-Payment Method: Electronic check users accounted for the largest share of churn, with 1,071 (57.30%). This was followed by mailed check (308; 16.48%), automatic bank transfer (258; 13.80%) and automatic credit card payment (232; 12.41%).
+TenureGroup
+
+Short: 1,037 (55.48%); Intermediate: 294 (15.73%); Long: 538 (28.79%)
+
+PaperlessBilling
+
+Yes: 1,400 (74.91%); No: 469 (25.09%)
+
+PaymentMethod
+
+Electronic check: 1,071 (57.30%); Mailed check: 308 (16.48%); Bank transfer: 258 (13.80%); Credit card: 232 (12.41%)
+
+**Key Finding**: Monthly contract customers (88.55%), short-tenure customers (55.48%), paperless billing users (74.91%) and electronic check users (57.30%) accounted for the largest shares of churned customers in their respective categories.
+
+<img width="1339" height="816" alt="image" src="https://github.com/user-attachments/assets/cb6bbc63-f3ea-4fa2-8693-93aa10c18606" />
+
+<img width="1341" height="815" alt="image" src="https://github.com/user-attachments/assets/d9ae17be-158b-4f45-be3a-c99107c63d5f" />
+
+<img width="461" height="299" alt="image" src="https://github.com/user-attachments/assets/d450324d-9aea-492e-8a62-64c8fec3f96e" />
 
 <img width="1217" height="704" alt="image" src="https://github.com/user-attachments/assets/851525d4-c752-490d-8e54-f86751afddcc" />
 
 <img width="1262" height="741" alt="image" src="https://github.com/user-attachments/assets/c1665188-dd10-4cc1-a8f1-2d89b5ab9817" />
 
-## Services
+### Services
 
-Internet Service: Fiber optic customers represented the largest share of churned customers, with 1,297 (69.40%), followed by DSL customers (459; 24.56%). Customers without internet service accounted for 113 (6.05%).
+The analysis examined PhoneService, MultipleLines, InternetService, OnlineSecurity, OnlineBackup, DeviceProtection, TechSupport, StreamingTV and StreamingMovies.
 
-Phone Service: Most churned customers, 1,699 (90.90%), subscribed to phone service, while 170 (9.10%) did not.
+The major findings include:
 
-Multiple Lines: Customers with multiple lines accounted for 850 (45.48%), while those without multiple lines accounted for 849 (45.43%). The remaining 170 (9.10%) had no phone service.
+Internet Service: Fiber optic customers accounted for 1,297 (69.40%) of churned customers, followed by DSL customers with 459 (24.56%). Customers without internet service accounted for 113 (6.05%).
 
-Online Security: A total of 1,461 (78.17%) churned customers did not subscribe to online security, while 295 (15.78%) did. The remaining 113 (6.05%) had no internet service.
+Phone Service and Multiple Lines: A total of 1,699 (90.90%) churned customers had phone service. Multiple-line customers accounted for 850 (45.48%), while those without multiple lines accounted for 849 (45.43%).
 
-Online Backup: Customers without online backup accounted for 1,233 (65.97%), while 523 (27.98%) subscribed to it. Another 113 (6.05%) had no internet service.
+Online Security: 1,461 (78.17%) of churned customers did not subscribe to online security, while 295 (15.78%) did.
 
-Device Protection: A total of 1,211 (64.79%) churned customers did not have device protection, compared to 545 (29.16%) who subscribed to it. The remaining 113 (6.05%) had no internet service.
+Online Backup: 1,233 (65.97%) did not subscribe to online backup, compared with 523 (27.98%) who did.
 
-Tech Support: Customers without tech support accounted for 1,446 (77.37%) of churned customers, while 310 (16.59%) subscribed to the service. Another 113 (6.05%) had no internet service.
+Device Protection: 1,211 (64.79%) did not have device protection, while 545 (29.16%) subscribed to it.
 
-Streaming TV and Movies: Customers were almost evenly distributed between those without and with streaming subscriptions. For Streaming TV, 942 (50.40%) did not subscribe, while 814 (43.55%) did. For Streaming Movies, 938 (50.19%) did not subscribe, while 818 (43.77%) did. In both categories, 113 (6.05%) had no internet service.
+Tech Support: 1,446 (77.37%) did not subscribe to tech support, while 310 (16.59%) did.
+
+Streaming Services: Customers were almost evenly distributed between subscribers and non-subscribers. For Streaming TV, 942 (50.40%) did not subscribe, while 814 (43.55%) did. For Streaming Movies, 938 (50.19%) did not subscribe, while 818 (43.77%) did.
+
+For the internet-related additional services, 113 (6.05%) customers had no internet service.
+
+<img width="1336" height="814" alt="image" src="https://github.com/user-attachments/assets/64b4f177-d519-489e-8e68-caed43cb5af8" />
+
+<img width="452" height="233" alt="image" src="https://github.com/user-attachments/assets/4be87bc4-11d7-4d5b-ba6a-dfd481d1c2e5" />
 
 <img width="1194" height="736" alt="image" src="https://github.com/user-attachments/assets/35e9c91b-62fa-4e9f-adc0-3a47e35530f5" />
 
@@ -189,16 +205,48 @@ Streaming TV and Movies: Customers were almost evenly distributed between those 
 
 <img width="1154" height="703" alt="image" src="https://github.com/user-attachments/assets/281f5ff2-f33d-4971-8bcc-7cb6a910edeb" />
 
-
 ### Average Monthly Charges: Churned vs Retained
 
-The analysis compared the average monthly charges of customers who left the company with those who stayed. The results showed that churned customers paid an average of **₦74.44 per month**, while retained customers paid **₦61.27 per month**.
+The average monthly charges of churned and retained customers were compared using SQL AVG() and conditional aggregation.
 
-This represents a difference of **₦13.17** between the two groups, with churned customers paying more on average.
+Customer Status on Average Monthly Charges
 
-*Note: The original dataset does not specify a currency. Nigerian naira (₦) is used here as an assumption for presentation purposes; the original values were not converted.*
+Churned
 
+₦74.44
+
+Retained
+
+₦61.27
+
+Churned customers had an average monthly charge that was ₦13.17 higher than that of retained customers.
+
+Note: The original dataset does not specify a currency. The naira symbol is used as a presentation assumption; no currency conversion was performed.
 <img width="714" height="354" alt="image" src="https://github.com/user-attachments/assets/922a59ec-95eb-45ce-9658-0ab08d24d5d8" />
+
+
+## Data Representation
+
+The cleaned dataset and SQL analysis results were exported from MySQL into Microsoft Excel for visualisation.
+
+PivotTables and PivotCharts were used to present the findings across the three main analysis areas:
+
+Overall Churn: Shows the proportion of customers who stayed and those who left.
+
+Demographics: Presents churn distribution by gender, senior citizenship, partner status and dependents.
+
+Customer Account: Displays churn distribution by tenure group, contract type, paperless billing and payment method.
+
+Services: Presents churn distribution across the different phone, internet, security, backup, protection, support and streaming services.
+
+Average Monthly Charges: Compares the average charges of churned and retained customers.
+
+Interpretation: Throughout the analysis, Yes represents customers who left the company (Churned), while No represents customers who stayed (Retained). For relevant service columns, No internet service and No phone service indicate customers who did not subscribe to the corresponding service.
+
+The category percentages represent each category's contribution to the total 1,869 churned customers, rather than the individual churn rate within each category.
+
+<img width="1919" height="737" alt="image" src="https://github.com/user-attachments/assets/ea57e01d-804b-40ee-9e37-9d79b25b24ea" />
+
 
 ## **Overall Observation**
 The results show that monthly contract customers, customers in the Short tenure group, electronic check users and customers without certain additional services accounted for notable proportions of the churned population. These findings highlight areas the company could investigate further when developing customer retention strategies.
@@ -225,9 +273,12 @@ The analysis showed that 1,869 customers (26.54%) left the company, while 5,174 
 
 The findings provide useful insights into customer behaviour and highlight areas the company can review to improve its services and retain more customers.
 
-**Note:** The original dataset does not specify a currency. The naira symbol is used as an assumption for presentation purposes; no currency conversion was performed.
 
 ## DASHBOARD
+
+A one-page Excel dashboard was developed to provide a visual summary of the analysis.
+
+It brings together the overall churn figures and charts covering Demographics, Customer Account, Services and Average Monthly Charges.
 
 <img width="1037" height="630" alt="image" src="https://github.com/user-attachments/assets/b1ca4a8a-bfc7-4c09-80bd-28b3a31d6fed" />
 
