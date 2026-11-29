@@ -109,7 +109,8 @@ The dataset contains 7,043 customers, out of which 1,869(26.54%) customers churn
 <img width="1343" height="826" alt="image" src="https://github.com/user-attachments/assets/e33b944f-738a-412c-9316-24663e4ca054" />
 
 ### Demographics
-The analysis covered Gender, SeniorCitizen, Partner and Dependents.
+
+Customer demographics were examined to understand how the 1,869 customers who left the company were distributed across Gender, SeniorCitizen, Partner and Dependents.
 
 Category Findings among churned customers
 
@@ -128,6 +129,8 @@ No: 1,543 (82.56%); Yes: 326 (17.44%)
 SeniorCitizen
 
 No: 1,393 (74.53%); Yes: 476 (25.47%)
+
+
 **Key Finding:** Churn was almost evenly distributed between male and female customers. However, non-senior citizens accounted for a larger share of churned customers (74.53%). Similarly, customers without partners (64.21%) and dependents (82.56%) represented larger proportions of the customers who left.
 
 <img width="1335" height="828" alt="image" src="https://github.com/user-attachments/assets/a8fd046f-1939-4fe2-903e-9eec81acaf80" />
@@ -142,7 +145,8 @@ No: 1,393 (74.53%); Yes: 476 (25.47%)
 
 
 ### Customer Account
-The analysis covered TenureGroup, Contract, PaperlessBilling and PaymentMethod.
+
+The analysis explored how contract type, length of service, billing preference and payment method were represented among customers who left the company.
 
 Category findings among churned customers
 
@@ -176,7 +180,7 @@ Electronic check: 1,071 (57.30%); Mailed check: 308 (16.48%); Bank transfer: 258
 
 ### Services
 
-The analysis examined PhoneService, MultipleLines, InternetService, OnlineSecurity, OnlineBackup, DeviceProtection, TechSupport, StreamingTV and StreamingMovies.
+The analysis looked at the different services subscribed to by customers who left the company, including phone, internet, security, backup, device protection, technical support and streaming services.
 
 The major findings include:
 
