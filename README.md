@@ -9,21 +9,19 @@ The dataset provides information about customers who have either stayed with or 
 
 ## Objectives
 
-The primary objective of this project is to analyse the Telco Customer Churn dataset to identify patterns and factors associated with customer retention and attrition.
+The objectives of this project are to:
 
-The specific objectives are to:
+1. Determine the number and percentage of customers who left and those who stayed.
 
-1. Examine the overall number and percentage of customers who have churned and those who have remained.
+2. Examine churn across customer demographics, account information and subscribed services.
 
-2. Analyse customer churn across demographic categories such as gender, senior citizenship, partner status and dependents.
+3. Compare the average monthly charges of churned and retained customers.
 
-3. Investigate the relationship between customer account characteristics, including tenure, contract type, paperless billing and payment method, and churn.
+4. Identify customer categories that account for a larger share of churn.
 
-4. Examine how subscribed services, such as internet service, online security, technical support and streaming services, relate to customer churn.
+5. Provide recommendations to support customer retention.
 
-5. Identify customer groups with higher churn rates and provide data-driven recommendations to improve customer retention.
-
-6. Provide actionable, data-driven retention recommendations and present findings in a one-page Excel dashboard.
+6. Present the findings through an Excel dashboard.
    
 ## Dataset Source
 
@@ -38,47 +36,37 @@ Microsoft Excel: Used exclusively for data visualisation, including PivotTables,
 
 ## Data Cleaning
 
-The data cleaning process was performed in MySQL to improve data quality, ensure consistency and prepare the dataset for analysis.
+Data cleaning was performed entirely in MySQL. The original table, project.telco_customer_churn, was preserved, while a separate table, project.telco_customer_churn_cleaned, was created for the cleaned data.
 
-The original imported table, project.telco_customer_churn, was retained as the source table. A separate table, project.telco_customer_churn_cleaned, was created to hold the cleaned and transformed data.
+The following operations were performed:
 
-* **Duplicate Check:** Verified uniqueness of `customerID` (`7,043` total records matching `7,043` distinct `customerID` values, with zero duplicates).
-* **Missing / Blank Values (`TotalCharges`):** Identified **11 rows** where `TotalCharges` was blank/empty. All 11 records had `tenure = 0` (new customers with no accumulated billing yet), so blank values were converted to `0.00` (`DECIMAL(10,2)`).
-* **Whitespace Trimming:** Applied `TRIM()` across text and numeric-string fields before casting so leading/trailing spaces did not distort grouping or type conversion.
-* **Data Type Conversion:** Stored text fields as `VARCHAR`, `tenure` as `INT`, and `MonthlyCharges` and `TotalCharges` as `DECIMAL(10,2)`.
-* **Value Standardization & Feature Engineering:**
-  * Converted `SeniorCitizen` from `0` / `1` to `No` / `Yes`.
-  * Standardized `Contract` labels: `Month-to-month` → `Monthly`, `One year` → `Annually`, `Two year` → `Biennially`.
-  * Created `TenureGroup` using `CASE`: `0–12` months = `Short`, `13–24` months = `Intermediate`, `25+` months = `Long`.
+## **Checking for duplicates**
 
-## Exploratory Data Analysis (EDA)
+The customerID column was checked for recurring values to ensure that each customer had a unique identifier. No duplicate customer IDs were found.
 
-Exploratory Data Analysis (EDA) techniques are applied to examine the dataset, understand the distribution of customer characteristics and identify patterns and relationships between the variables and customer churn.
+<img width="1353" height="819" alt="image" src="https://github.com/user-attachments/assets/86b37cd4-3e70-48fb-955d-193054efc2e5" />
 
-The analysis is conducted using SQL queries involving functions and clauses such as SELECT, WHERE, GROUP BY, ORDER BY, COUNT and AVG. The findings are organised into three major areas:
+## Handling Missing Values
 
-Demographics: Analysis of churn across gender, senior citizenship, partner status and dependents.
-
-Customer Account: Examination of tenure groups, contract types, paperless billing and payment methods in relation to churn.
-
-Services: Investigation of churn patterns across phone services, internet subscriptions, online security, online backup, device protection, technical support and streaming services.
-
-The results of the analysis will be used to identify key churn patterns, highlight areas of concern and develop recommendations for improving customer retention.
-
-
-## Checking for empty rows and blanks:
-
-11 Blank rows were detected. All 11 affected customers had zero tenure, resulting in missing accumulated charges.
+11 blank entries were identified in the TotalCharges column. All 11 affected customers had zero tenure. Rather than deleting these records, the missing values were replaced with 0.00 to retain the complete customer population.
 
 <img width="1359" height="829" alt="image" src="https://github.com/user-attachments/assets/2ab1a442-b35c-4a82-922b-e0807fafefee" />
 
+## **Whitespace Trimming** 
+The TRIM() function was applied to text values to remove unnecessary leading and trailing spaces. Appropriate data types were assigned in the cleaned table:
 
-## Checking for duplicates
+## **Data Type Conversion:** Stored text fields as `VARCHAR`, `tenure` as `INT`, and `MonthlyCharges` and `TotalCharges` as `DECIMAL(10,2)`.
 
-This check was performed to identify any recurring values in the customerID column. Since each customer should have a unique identifier, duplicate customer IDs were checked to ensure that every record represents a distinct customer.
-Any duplicates identified would need to be investigated and removed to maintain data accuracy and consistency.
+## **Standardising Values and Creating New Categories**
 
-<img width="1353" height="819" alt="image" src="https://github.com/user-attachments/assets/86b37cd4-3e70-48fb-955d-193054efc2e5" />
+The following transformations were performed using SQL CASE statements:
+
+SeniorCitizen: Converted 0 to No and 1 to Yes.
+
+Contract: Month-to-month was renamed Monthly, One year was renamed Annually, and Two year was renamed Biennially.
+
+TenureGroup: A new column was created using the following categories:
+`0–12` months = `Short`, `13–24` months = `Intermediate`, `25+` months = `Long`.
 
 
 ### Creation of the Cleaned Dataset
