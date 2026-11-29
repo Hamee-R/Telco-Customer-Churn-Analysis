@@ -46,16 +46,24 @@ The customerID column was checked for recurring values to ensure that each custo
 
 <img width="1353" height="819" alt="image" src="https://github.com/user-attachments/assets/86b37cd4-3e70-48fb-955d-193054efc2e5" />
 
-## Handling Missing Values
+## Handling Missing Values and Whitespace Trimming
 
 11 blank entries were identified in the TotalCharges column. All 11 affected customers had zero tenure. Rather than deleting these records, the missing values were replaced with 0.00 to retain the complete customer population.
+The TRIM() function was applied to text values to remove unnecessary leading and trailing spaces.
 
 <img width="1359" height="829" alt="image" src="https://github.com/user-attachments/assets/2ab1a442-b35c-4a82-922b-e0807fafefee" />
 
-## **Whitespace Trimming** 
-The TRIM() function was applied to text values to remove unnecessary leading and trailing spaces. Appropriate data types were assigned in the cleaned table:
+Appropriate data types were assigned in the cleaned table
 
-## **Data Type Conversion:** Stored text fields as `VARCHAR`, `tenure` as `INT`, and `MonthlyCharges` and `TotalCharges` as `DECIMAL(10,2)`.
+## **Data Type Conversion** 
+
+Appropriate data types were assigned in the cleaned table:
+
+Text columns were stored as VARCHAR.
+
+tenure was stored as INT.
+
+MonthlyCharges and TotalCharges were converted to DECIMAL(10,2).
 
 ## **Standardising Values and Creating New Categories**
 
