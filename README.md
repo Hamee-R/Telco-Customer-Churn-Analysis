@@ -23,6 +23,8 @@ The specific objectives are to:
 
 5. Identify customer groups with higher churn rates and provide data-driven recommendations to improve customer retention.
 
+6. Provide actionable, data-driven retention recommendations and present findings in a one-page Excel dashboard.
+   
 ## Dataset Source
 
 The dataset is provided in CSV format and contains 7,043 rows (customer records) and 21 columns (attributes). It was obtained from Kaggle and is publicly available through the following link:
@@ -39,6 +41,15 @@ Microsoft Excel: Used exclusively for data visualisation, including PivotTables,
 The data cleaning process was performed in MySQL to improve data quality, ensure consistency and prepare the dataset for analysis.
 
 The original imported table, project.telco_customer_churn, was retained as the source table. A separate table, project.telco_customer_churn_cleaned, was created to hold the cleaned and transformed data.
+
+* **Duplicate Check:** Verified uniqueness of `customerID` (`7,043` total records matching `7,043` distinct `customerID` values, with zero duplicates).
+* **Missing / Blank Values (`TotalCharges`):** Identified **11 rows** where `TotalCharges` was blank/empty. All 11 records had `tenure = 0` (new customers with no accumulated billing yet), so blank values were converted to `0.00` (`DECIMAL(10,2)`).
+* **Whitespace Trimming:** Applied `TRIM()` across text and numeric-string fields before casting so leading/trailing spaces did not distort grouping or type conversion.
+* **Data Type Conversion:** Stored text fields as `VARCHAR`, `tenure` as `INT`, and `MonthlyCharges` and `TotalCharges` as `DECIMAL(10,2)`.
+* **Value Standardization & Feature Engineering:**
+  * Converted `SeniorCitizen` from `0` / `1` to `No` / `Yes`.
+  * Standardized `Contract` labels: `Month-to-month` → `Monthly`, `One year` → `Annually`, `Two year` → `Biennially`.
+  * Created `TenureGroup` using `CASE`: `0–12` months = `Short`, `13–24` months = `Intermediate`, `25+` months = `Long`.
 
 ## Exploratory Data Analysis (EDA)
 
@@ -124,8 +135,6 @@ The analysis covered **PhoneService, MultipleLines, InternetService, OnlineSecur
 
 For each column, the number of churned customers and their percentage contribution to the total churn population were calculated to identify the categories most represented among customers who left.
 
-## Customer Churn Visualization and Dashboard Development
-
 ## Data Representation
 
 After completing the data cleaning and analysis in MySQL, the cleaned dataset and SQL analysis results were exported to Microsoft Excel for visualisation.
@@ -139,5 +148,49 @@ From the SQL analysis, out of 7,043 customers, **1,869 (26.54%) churned**, while
 <img width="1919" height="737" alt="image" src="https://github.com/user-attachments/assets/ea57e01d-804b-40ee-9e37-9d79b25b24ea" />
 
 
+## Demographics
+
+Gender: Churn was almost evenly distributed between females, with 939 (50.24%), and males, with 930 (49.76%).
+
+Partner: Customers without partners accounted for 1,200 (64.21%) of churned customers, compared to 669 (35.79%) who had partners.
+
+Dependents: Most churned customers, 1,543 (82.56%), had no dependents, while 326 (17.44%) had dependents.
+
+Senior Citizens: Non-senior citizens accounted for 1,393 (74.53%) of churned customers, while senior citizens accounted for 476 (25.47%).
+
+## Customer Account
+
+Contract: Monthly contract customers made up the largest share of churn, with 1,655 (88.55%), compared to Annually (166; 8.88%) and Biennially (48; 2.57%).
+
+Tenure Group: Customers in the Short tenure group accounted for 1,037 (55.48%) of churn, followed by Long tenure customers (538; 28.79%) and Intermediate tenure customers (294; 15.73%).
+
+Paperless Billing: A larger proportion of churned customers used paperless billing, accounting for 1,400 (74.91%), while 469 (25.09%) did not.
+
+Payment Method: Electronic check users accounted for the largest share of churn, with 1,071 (57.30%). This was followed by mailed check (308; 16.48%), automatic bank transfer (258; 13.80%) and automatic credit card payment (232; 12.41%).
+
+## Services
+
+Internet Service: Fiber optic customers represented the largest share of churned customers, with 1,297 (69.40%), followed by DSL customers (459; 24.56%). Customers without internet service accounted for 113 (6.05%).
+
+Phone Service: Most churned customers, 1,699 (90.90%), subscribed to phone service, while 170 (9.10%) did not.
+
+Multiple Lines: Customers with multiple lines accounted for 850 (45.48%), while those without multiple lines accounted for 849 (45.43%). The remaining 170 (9.10%) had no phone service.
+
+Online Security: A total of 1,461 (78.17%) churned customers did not subscribe to online security, while 295 (15.78%) did. The remaining 113 (6.05%) had no internet service.
+
+Online Backup: Customers without online backup accounted for 1,233 (65.97%), while 523 (27.98%) subscribed to it. Another 113 (6.05%) had no internet service.
+
+Device Protection: A total of 1,211 (64.79%) churned customers did not have device protection, compared to 545 (29.16%) who subscribed to it. The remaining 113 (6.05%) had no internet service.
+
+Tech Support: Customers without tech support accounted for 1,446 (77.37%) of churned customers, while 310 (16.59%) subscribed to the service. Another 113 (6.05%) had no internet service.
+
+Streaming TV and Movies: Customers were almost evenly distributed between those without and with streaming subscriptions. For Streaming TV, 942 (50.40%) did not subscribe, while 814 (43.55%) did. For Streaming Movies, 938 (50.19%) did not subscribe, while 818 (43.77%) did. In both categories, 113 (6.05%) had no internet service.
+
+
+**Overall Observation**: The results show that monthly contract customers, customers in the Short tenure group, electronic check users and customers without certain additional services accounted for notable proportions of the churned population. These findings highlight areas the company could investigate further when developing customer retention strategies.
+
+## DASHBOARD
+
+<img width="1035" height="640" alt="image" src="https://github.com/user-attachments/assets/69183ccd-d00a-47b7-9aba-c82d0c451e83" />
 
 
