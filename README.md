@@ -158,6 +158,11 @@ Dependents: Most churned customers, 1,543 (82.56%), had no dependents, while 326
 
 Senior Citizens: Non-senior citizens accounted for 1,393 (74.53%) of churned customers, while senior citizens accounted for 476 (25.47%).
 
+<img width="1167" height="705" alt="image" src="https://github.com/user-attachments/assets/ce6944f8-b588-402c-a57b-e844a2c75d51" />
+
+<img width="1140" height="705" alt="image" src="https://github.com/user-attachments/assets/240b8ed1-4609-41a2-aed2-81d57932d089" />
+
+
 ## Customer Account
 
 Contract: Monthly contract customers made up the largest share of churn, with 1,655 (88.55%), compared to Annually (166; 8.88%) and Biennially (48; 2.57%).
@@ -167,6 +172,10 @@ Tenure Group: Customers in the Short tenure group accounted for 1,037 (55.48%) o
 Paperless Billing: A larger proportion of churned customers used paperless billing, accounting for 1,400 (74.91%), while 469 (25.09%) did not.
 
 Payment Method: Electronic check users accounted for the largest share of churn, with 1,071 (57.30%). This was followed by mailed check (308; 16.48%), automatic bank transfer (258; 13.80%) and automatic credit card payment (232; 12.41%).
+
+<img width="1217" height="704" alt="image" src="https://github.com/user-attachments/assets/851525d4-c752-490d-8e54-f86751afddcc" />
+
+<img width="1262" height="741" alt="image" src="https://github.com/user-attachments/assets/c1665188-dd10-4cc1-a8f1-2d89b5ab9817" />
 
 ## Services
 
@@ -186,11 +195,28 @@ Tech Support: Customers without tech support accounted for 1,446 (77.37%) of chu
 
 Streaming TV and Movies: Customers were almost evenly distributed between those without and with streaming subscriptions. For Streaming TV, 942 (50.40%) did not subscribe, while 814 (43.55%) did. For Streaming Movies, 938 (50.19%) did not subscribe, while 818 (43.77%) did. In both categories, 113 (6.05%) had no internet service.
 
+<img width="1194" height="736" alt="image" src="https://github.com/user-attachments/assets/35e9c91b-62fa-4e9f-adc0-3a47e35530f5" />
 
-**Overall Observation**: The results show that monthly contract customers, customers in the Short tenure group, electronic check users and customers without certain additional services accounted for notable proportions of the churned population. These findings highlight areas the company could investigate further when developing customer retention strategies.
+<img width="1166" height="697" alt="image" src="https://github.com/user-attachments/assets/3f8bc86a-c32e-448f-a2be-2ce5cb0b4b7f" />
+
+
+
+### Average Monthly Charges: Churned vs Retained
+
+The analysis compared the average monthly charges of customers who left the company with those who stayed. The results showed that churned customers paid an average of **₦74.44 per month**, while retained customers paid **₦61.27 per month**.
+
+This represents a difference of **₦13.17** between the two groups, with churned customers paying more on average.
+
+*Note: The original dataset does not specify a currency. Nigerian naira (₦) is used here as an assumption for presentation purposes; the original values were not converted.*
+
+<img width="714" height="354" alt="image" src="https://github.com/user-attachments/assets/922a59ec-95eb-45ce-9658-0ab08d24d5d8" />
+
+## **Overall Observation**
+The results show that monthly contract customers, customers in the Short tenure group, electronic check users and customers without certain additional services accounted for notable proportions of the churned population. These findings highlight areas the company could investigate further when developing customer retention strategies.
 
 ## DASHBOARD
 
-<img width="1035" height="640" alt="image" src="https://github.com/user-attachments/assets/69183ccd-d00a-47b7-9aba-c82d0c451e83" />
+<img width="1037" height="630" alt="image" src="https://github.com/user-attachments/assets/b1ca4a8a-bfc7-4c09-80bd-28b3a31d6fed" />
+
 
 
