@@ -75,21 +75,15 @@ TenureGroup: A new column was created using the following categories:
 `0–12` months = `Short`, `13–24` months = `Intermediate`, `25+` months = `Long`.
 
 
-### Creation of the Cleaned Dataset
+### Creation and Validation of the Cleaned Table
 
-A separate table, `telco_customer_churn_cleaned`, was created in MySQL to store the cleaned dataset while preserving the original imported table.
+All transformations were applied when transferring the original records into project.telco_customer_churn_cleaned.
 
-The cleaned dataset contains 22 columns: the original 21 attributes and the additional TenureGroup column.
-
-The cleaned table uses appropriate data types for each column. Text attributes were assigned VARCHAR data types, tenure was stored as INT, and MonthlyCharges and TotalCharges were converted to DECIMAL(10,2).
-
-The cleaning process also included trimming unnecessary spaces, converting SeniorCitizen values from 0/1 to No/Yes, replacing the 11 blank TotalCharges entries with 0.00 because all 11 affected customers had zero tenure, creating tenure categories and standardising contract values.
+The final table contains 22 columns: the original 21 attributes and the newly created TenureGroup column.
 
 <img width="1347" height="856" alt="image" src="https://github.com/user-attachments/assets/23309c9f-f173-494d-b15e-ffc8bced61d7" />
 
-### Validation of the Cleaned Dataset
-
-After the cleaning process, SQL queries were used to validate the resulting table, confirm the number of records,columns and new data types.
+The cleaned table was checked to confirm the total records, unique customer IDs, column count and data types.
 
 <img width="1348" height="682" alt="image" src="https://github.com/user-attachments/assets/8dddc543-b888-4342-a56e-9ae3551b1d47" />
 
