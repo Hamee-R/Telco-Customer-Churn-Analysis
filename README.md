@@ -199,6 +199,7 @@ Streaming TV and Movies: Customers were almost evenly distributed between those 
 
 <img width="1166" height="697" alt="image" src="https://github.com/user-attachments/assets/3f8bc86a-c32e-448f-a2be-2ce5cb0b4b7f" />
 
+<img width="1154" height="703" alt="image" src="https://github.com/user-attachments/assets/281f5ff2-f33d-4971-8bcc-7cb6a910edeb" />
 
 
 ### Average Monthly Charges: Churned vs Retained
