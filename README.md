@@ -85,6 +85,8 @@ All transformations were applied when transferring the original records into pro
 
 The final table contains 22 columns: the original 21 attributes and the newly created TenureGroup column.
 
+<img width="1342" height="541" alt="image" src="https://github.com/user-attachments/assets/7c518a99-6957-40f4-93cb-52dc9c2aaeba" />
+
 <img width="1347" height="856" alt="image" src="https://github.com/user-attachments/assets/23309c9f-f173-494d-b15e-ffc8bced61d7" />
 
 The cleaned table was checked to confirm the total records, unique customer IDs, column count and data types.
