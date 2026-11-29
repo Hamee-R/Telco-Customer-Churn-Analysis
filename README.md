@@ -214,6 +214,30 @@ This represents a difference of **₦13.17** between the two groups, with churne
 ## **Overall Observation**
 The results show that monthly contract customers, customers in the Short tenure group, electronic check users and customers without certain additional services accounted for notable proportions of the churned population. These findings highlight areas the company could investigate further when developing customer retention strategies.
 
+## Recommendations
+
+Based on the findings, the following recommendations are suggested:
+
+1. **Encourage Long-Term Contracts:** Offer discounts and benefits to encourage customers on monthly contracts to move to annual or biennial plans, as they accounted for 88.55% of churned customers.
+
+2. **Focus on New Customers:** Improve customer onboarding, follow-ups and support, especially during the first 12 months, as short-tenure customers accounted for 55.48% of churn.
+
+3. **Review Payment Methods:** Investigate possible issues with electronic check payments, which accounted for 57.30% of churned customers, and encourage convenient payment options.
+
+4. **Improve Service Quality:** Review the quality and pricing of fiber optic internet, which represented 69.40% of churned customers. Also, encourage customers to explore additional services such as online security and tech support.
+
+5. **Review Monthly Charges:** Since churned customers had higher average monthly charges (₦74.44) than retained customers (₦61.27), the company should review its pricing and service packages to ensure customers receive good value.
+
+## Conclusion
+
+This project analysed 7,043 Telco customer records using MySQL for data cleaning and analysis, and Microsoft Excel for visualisation.
+
+The analysis showed that 1,869 customers (26.54%) left the company, while 5,174 (73.46%) stayed. Monthly contract customers, short-tenure customers, electronic check users and fiber optic internet users accounted for large shares of the customers who churned.
+
+The findings provide useful insights into customer behaviour and highlight areas the company can review to improve its services and retain more customers.
+
+**Note:** The original dataset does not specify a currency. The naira symbol is used as an assumption for presentation purposes; no currency conversion was performed.
+
 ## DASHBOARD
 
 <img width="1037" height="630" alt="image" src="https://github.com/user-attachments/assets/b1ca4a8a-bfc7-4c09-80bd-28b3a31d6fed" />
