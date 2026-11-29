@@ -49,6 +49,7 @@ The customerID column was checked for recurring values to ensure that each custo
 ## Handling Missing Values and Whitespace Trimming
 
 11 blank entries were identified in the TotalCharges column. All 11 affected customers had zero tenure. Rather than deleting these records, the missing values were replaced with 0.00 to retain the complete customer population.
+
 The TRIM() function was applied to text values to remove unnecessary leading and trailing spaces.
 
 <img width="1359" height="829" alt="image" src="https://github.com/user-attachments/assets/2ab1a442-b35c-4a82-922b-e0807fafefee" />
