@@ -229,6 +229,8 @@ Retained
 Churned customers had an average monthly charge that was ₦13.17 higher than that of retained customers.
 
 Note: The original dataset does not specify a currency. The naira symbol is used as a presentation assumption; no currency conversion was performed.
+
+
 <img width="714" height="354" alt="image" src="https://github.com/user-attachments/assets/922a59ec-95eb-45ce-9658-0ab08d24d5d8" />
 
 
@@ -288,6 +290,8 @@ A one-page Excel dashboard was developed to provide a visual summary of the anal
 It brings together the overall churn figures and charts covering Demographics, Customer Account, Services and Average Monthly Charges.
 
 <img width="1037" height="630" alt="image" src="https://github.com/user-attachments/assets/b1ca4a8a-bfc7-4c09-80bd-28b3a31d6fed" />
+
+
 
 **THANK YOU**
 
