@@ -243,5 +243,5 @@ The findings provide useful insights into customer behaviour and highlight areas
 
 <img width="1037" height="630" alt="image" src="https://github.com/user-attachments/assets/b1ca4a8a-bfc7-4c09-80bd-28b3a31d6fed" />
 
-
+**THANK YOU**
 
